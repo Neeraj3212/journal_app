@@ -14,7 +14,7 @@ import java.util.List;
 public class AdminController {
 
 
-    private UserService userService;
+    private final UserService userService;
     @Autowired
     public AdminController(UserService userService) {
         this.userService = userService;

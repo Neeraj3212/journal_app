@@ -1,11 +1,8 @@
 package net.engineeringdigest.journalapp.controller;
 
-import net.engineeringdigest.journalapp.entity.JournalEntry;
 import net.engineeringdigest.journalapp.entity.User;
 import net.engineeringdigest.journalapp.repository.UserRepo;
-import net.engineeringdigest.journalapp.service.JournalEntryService;
 import net.engineeringdigest.journalapp.service.UserService;
-import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,16 +10,14 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/user")
 public class UserControllerV2 {
 
-    private UserService userService;
-    private UserRepo userRepo;
+    private final UserService userService;
+    private final UserRepo userRepo;
+
     @Autowired
     public UserControllerV2(UserService userService, UserRepo userRepo) {
         this.userService = userService;
