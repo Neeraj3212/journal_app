@@ -14,15 +14,14 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.util.*;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/journal")
 public class JournalEntryControllerV2 {
 
 
-    private JournalEntryService journalEntryService;
-    private UserService userService;
+    private final JournalEntryService journalEntryService;
+    private final UserService userService;
 
     @Autowired
     public JournalEntryControllerV2(JournalEntryService journalEntryService, UserService userService) {
